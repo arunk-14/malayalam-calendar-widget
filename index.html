@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Malayalam Wall Calendar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+Malayalam:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="calendar-sheet">
+      <header class="cal-header" data-tauri-drag-region>
+        <div class="ml-meta" data-tauri-drag-region>
+          <div id="kv-year" class="kv-year">1202</div>
+          <div id="ml-months-span" class="ml-months">വൃശ്ചികം - ധനു</div>
+        </div>
+
+        <div class="center-title">
+          <button id="prev-month" class="nav-btn" title="Previous Month">‹</button>
+          <div class="greg-heading" data-tauri-drag-region>
+            <span id="greg-month-ml" class="greg-ml">ഡിസംബർ</span>
+            <span id="greg-year" class="greg-yr">2026</span>
+            <span id="greg-month-en" class="greg-en">DECEMBER</span>
+          </div>
+          <button id="next-month" class="nav-btn" title="Next Month">›</button>
+        </div>
+
+        <div class="right-controls">
+          <button id="today-btn" class="today-btn" title="Jump to Today">ഇന്ന്</button>
+        </div>
+      </header>
+
+      <div class="weekday-row">
+        <div class="wday sun">
+          <span class="w-ml">ഞായർ</span>
+          <span class="w-en">SUNDAY</span>
+        </div>
+        <div class="wday">
+          <span class="w-ml">തിങ്കൾ</span>
+          <span class="w-en">MONDAY</span>
+        </div>
+        <div class="wday">
+          <span class="w-ml">ചൊവ്വ</span>
+          <span class="w-en">TUESDAY</span>
+        </div>
+        <div class="wday">
+          <span class="w-ml">ബുധൻ</span>
+          <span class="w-en">WEDNESDAY</span>
+        </div>
+        <div class="wday">
+          <span class="w-ml">വ്യാഴം</span>
+          <span class="w-en">THURSDAY</span>
+        </div>
+        <div class="wday">
+          <span class="w-ml">വെള്ളി</span>
+          <span class="w-en">FRIDAY</span>
+        </div>
+        <div class="wday sat">
+          <span class="w-ml">ശനി</span>
+          <span class="w-en">SATURDAY</span>
+        </div>
+      </div>
+
+      <div id="calendar-grid" class="calendar-grid"></div>
+
+      <div id="day-modal" class="day-modal hidden">
+        <div class="modal-card">
+          <div class="modal-top">
+            <div>
+              <div id="modal-greg-date" class="modal-greg">05 December 2026, Saturday</div>
+              <div id="modal-ml-full" class="modal-ml">കൊല്ലവർഷം 1202 • വൃശ്ചികം 19</div>
+            </div>
+            <button id="close-modal" class="close-btn">✕</button>
+          </div>
+
+          <div class="modal-stats-2col">
+            <div class="stat-pill">
+              <span class="stat-lbl">നക്ഷത്രം (Nakshatram)</span>
+              <span id="modal-nakshatra" class="stat-val">---</span>
+              <span id="modal-nakshatra-end" class="stat-sub">---</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-lbl">തിഥി (Thithi)</span>
+              <span id="modal-thithi" class="stat-val">---</span>
+              <span id="modal-thithi-end" class="stat-sub">---</span>
+            </div>
+          </div>
+
+          <div class="modal-stats-3col">
+            <div class="stat-pill">
+              <span class="stat-lbl">രാഹുകാലം (Rahu)</span>
+              <span id="modal-rahu" class="stat-val">---</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-lbl">ഗുളികകാലം (Gulika)</span>
+              <span id="modal-gulika" class="stat-val">---</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-lbl">യമകണ്ടകാലം (Yamakanda)</span>
+              <span id="modal-yamakanda" class="stat-val">---</span>
+            </div>
+          </div>
+
+          <div id="modal-holiday-banner" class="holiday-banner hidden"></div>
+
+          <div class="reminder-section">
+            <div class="rem-header-row">
+              <span class="rem-title">ഓർമ്മക്കുറിപ്പുകൾ (Reminders)</span>
+              <input
+                type="password"
+                id="gcal-webhook-input"
+                class="webhook-input"
+                placeholder="Google Apps Script /exec URL"
+                title="Paste your Google Apps Script Web App URL to sync reminders to Google Calendar"
+              />
+            </div>
+            <ul id="reminder-list" class="reminder-list"></ul>
+            <div class="rem-input-row">
+              <input
+                type="text"
+                id="reminder-input"
+                placeholder="Reminder note (e.g., Pirannal, Ekadashi, Bill)..."
+              />
+              <input type="time" id="reminder-time" value="08:30" title="Alert time (IST)" />
+              <button id="add-reminder-btn">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
